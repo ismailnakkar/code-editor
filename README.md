@@ -1,8 +1,8 @@
 # @ismailnakkar/code-editor
 
-An HTML code editor ([CodeMirror 6](https://codemirror.net)) that replaces a `<textarea>`. The textarea stays in the
-form, hidden, and holds the editor's code, so the form still posts it, works without JavaScript, and old input refills
-it.
+An HTML code editor ([CodeMirror 6](https://codemirror.net)) that takes a `<textarea>`'s place. The textarea stays in
+the form, hidden, and holds the code, so the form still posts it, the page works without JavaScript, and old input
+refills it.
 
 To edit rich text instead, use [@ismailnakkar/rich-text-editor](https://github.com/ismailnakkar/rich-text-editor).
 
@@ -35,28 +35,33 @@ if (fields.length > 0) {
 }
 ```
 
-`codeEditor(textarea)` takes no options and returns `{view, destroy}`:
-
-- `view` is CodeMirror's `EditorView`.
-- `destroy()` removes the editor and shows the textarea again, holding the last edit.
-
 The editor goes after the textarea, or after a `<label>` that wraps it. It reads the textarea once, then writes every
-edit to it, and again on `submit`. To change the code from a script, dispatch to `view`: a value set on the textarea is
-overwritten.
+edit into it, and again on `submit`.
 
-The textarea's states are read once, when the editor is made:
+The textarea's states are read once too:
 
-- `readonly` makes the editor read-only. `disabled`, set on the textarea or on its `<fieldset>`, makes it one that
-  can't be focused or edited, since the form won't post it.
+- `readonly` makes the editor read-only. `disabled`, on the textarea or its `<fieldset>`, makes it one that can't be
+  focused or edited, since the form won't post it.
 - `required` is lifted until `destroy()`: a hidden field can't show the browser's message, so an empty one would block
   the submit without a word. Validate on the server.
 
 To follow a later change, `destroy()` the editor and call `codeEditor()` again.
 
+## API
+
+| Name | What it is |
+| --- | --- |
+| `codeEditor(textarea)` | Puts the editor in the textarea's place and returns a `CodeEditor`. It takes no options. |
+| `CodeEditor.view` | CodeMirror's `EditorView`. To change the code from a script, dispatch to it: a value set on the textarea is overwritten. |
+| `CodeEditor.destroy()` | Removes the editor and shows the textarea again, holding the last edit. |
+| `CodeEditor` | The type of what `codeEditor()` returns. |
+| `@ismailnakkar/code-editor/style.css` | The stylesheet. |
+
 ## Styling
 
 Import `@ismailnakkar/code-editor/style.css` once, then override these on `:root` or any ancestor of the field. The
-shared ones have the same name and default in @ismailnakkar/rich-text-editor, so an app using both sets them once.
+shared ones have the same name and default in @ismailnakkar/rich-text-editor, so an app using both sets them once;
+this editor's own start with `--editors-code-`.
 
 | Property | Default | Styles | Shared |
 | --- | --- | --- | --- |
@@ -64,7 +69,7 @@ shared ones have the same name and default in @ismailnakkar/rich-text-editor, so
 | `--editors-radius` | `.375rem` | The frame | Yes |
 | `--editors-focus-color` | `#2563eb` | The focus ring | Yes |
 | `--editors-disabled-opacity` | `.6` | A disabled editor | Yes |
-| `--editors-mono-font` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | The code | |
+| `--editors-code-font` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | The code | |
 | `--editors-code-min-height` | `16em` | The code area's minimum height | |
 | `--editors-code-max-height` | `600px` | The code area's maximum height, past which it scrolls | |
 
@@ -74,8 +79,8 @@ The colours are CodeMirror's One Dark theme. For anything else, target `.editors
 ## Accessibility
 
 - The text is CodeMirror's multi-line `textbox`. It takes the textarea's `aria-*` attributes (so its
-  `aria-describedby` hint or error and `aria-invalid` reach it), and `aria-required` when the textarea is `required`.
-  These are read once, when the editor is made. A `readonly` textarea gives it `aria-readonly`, a disabled one
+  `aria-describedby` hint or error and `aria-invalid` reach it), and `aria-required` when the textarea is `required`,
+  all read once, when the editor is made. A `readonly` textarea gives it `aria-readonly`, a disabled one
   `aria-disabled`.
 - Without `aria-labelledby` or `aria-label`, the text is named by the textarea's labels, minus any `hidden` or
   `aria-hidden` content. Clicking a label focuses the text.
@@ -90,4 +95,7 @@ Run this package's suite with `npm test`.
 
 ## Upgrading
 
-Nothing yet: 1.0.0 is the first release.
+### From 1.0
+
+- `--editors-mono-font` is now `--editors-code-font`, with the same default, beside the other `--editors-code-*`
+  properties. Rename it where the app sets it: the old name no longer applies.

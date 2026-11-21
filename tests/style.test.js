@@ -28,6 +28,18 @@ describe('style.css', () => {
         }
     });
 
+    it('names the shared properties --editors-* and its own --editors-code-*', () => {
+        expect(Object.keys(RULES.get(':where(:root)'))).toEqual([
+            '--editors-border',
+            '--editors-radius',
+            '--editors-focus-color',
+            '--editors-disabled-opacity',
+            '--editors-code-font',
+            '--editors-code-min-height',
+            '--editors-code-max-height',
+        ]);
+    });
+
     it('uses logical properties only, so a right-to-left field mirrors', () => {
         expect(RULES.size).toBeGreaterThan(0);
 
