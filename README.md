@@ -19,13 +19,13 @@ npm also installs the peer dependencies `codemirror` (`^6.0.2`), `@codemirror/la
 
 ```blade
 <label for="ad-code">Ad code</label>
-<textarea id="ad-code" name="code" class="code-editor">{{ old('code', $ad->code) }}</textarea>
+<textarea id="ad-code" name="code" data-code-editor>{{ old('code', $ad->code) }}</textarea>
 ```
 
 CodeMirror weighs a few hundred kB, so load the editor only on pages that have a field:
 
 ```js
-const fields = document.querySelectorAll('textarea.code-editor');
+const fields = document.querySelectorAll('textarea[data-code-editor]');
 
 if (fields.length > 0) {
     import('@ismailnakkar/code-editor/style.css');
