@@ -76,6 +76,18 @@ this editor's own start with `--editors-code-`.
 The colours are CodeMirror's One Dark theme. For anything else, target `.editors-code`, the class on CodeMirror's
 `.cm-editor`.
 
+## Content Security Policy
+
+CodeMirror mounts its styles as a `<style>` element, which a policy without `'unsafe-inline'` in `style-src` refuses,
+leaving the editor unstyled. Give the page a nonce the way Vite reads one, and the editor puts it on that element:
+
+```blade
+<meta property="csp-nonce" nonce="{{ Vite::cspNonce() }}">
+```
+
+The policy then allows it: `style-src 'self' 'nonce-…'`, the same nonce (in Laravel, `Vite::useCspNonce()` in a
+middleware). The first editor on a page sets it for every editor after.
+
 ## Accessibility
 
 - The text is CodeMirror's multi-line `textbox`. It takes the textarea's `aria-*` attributes (so its

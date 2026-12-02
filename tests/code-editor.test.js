@@ -1,4 +1,5 @@
 import {beforeEach, describe, expect, it, vi} from 'vitest';
+import {EditorView} from 'codemirror';
 import {codeEditor} from '../src/index.js';
 
 beforeEach(() => {
@@ -120,6 +121,20 @@ describe('codeEditor', () => {
         view.contentDOM.click();
 
         expect(focus).not.toHaveBeenCalled();
+    });
+
+    it('nonces the styles it mounts with the page\'s csp-nonce meta, so a CSP without unsafe-inline applies them', () => {
+        const meta = document.head.appendChild(Object.assign(document.createElement('meta'), {nonce: 'n0nce'}));
+        meta.setAttribute('property', 'csp-nonce');
+
+        try {
+            const {view} = codeEditor(field());
+
+            expect(view.state.facet(EditorView.cspNonce)).toBe('n0nce');
+            expect(document.head.querySelector('style').getAttribute('nonce')).toBe('n0nce');
+        } finally {
+            meta.remove();
+        }
     });
 
     it('gives the textarea its place back on destroy, holding the last edit', () => {
