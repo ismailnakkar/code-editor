@@ -42,19 +42,14 @@ The textarea's states are read once too:
 
 - `readonly` makes the editor read-only. `disabled`, on the textarea or its `<fieldset>`, makes it one that can't be
   focused or edited, since the form won't post it.
-- `required` is lifted until `destroy()`: a hidden field can't show the browser's message, so an empty one would block
-  the submit without a word. Validate on the server.
-
-To follow a later change, `destroy()` the editor and call `codeEditor()` again.
+- `required` is lifted: a hidden field can't show the browser's message, so an empty one would block the submit
+  without a word. Validate on the server.
 
 ## API
 
 | Name | What it is |
 | --- | --- |
-| `codeEditor(textarea)` | Puts the editor in the textarea's place and returns a `CodeEditor`. It takes no options. |
-| `CodeEditor.view` | CodeMirror's `EditorView`. To change the code from a script, dispatch to it: a value set on the textarea is overwritten. |
-| `CodeEditor.destroy()` | Removes the editor and shows the textarea again, holding the last edit. |
-| `CodeEditor` | The type of what `codeEditor()` returns. |
+| `codeEditor(textarea)` | Puts the editor in the textarea's place. It takes no options and returns nothing. |
 | `@ismailnakkar/code-editor/style.css` | The stylesheet. |
 
 ## Styling
@@ -71,10 +66,9 @@ this editor's own start with `--editors-code-`.
 | `--editors-disabled-opacity` | `.6` | A disabled editor | Yes |
 | `--editors-code-font` | `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace` | The code | |
 | `--editors-code-min-height` | `16em` | The code area's minimum height | |
-| `--editors-code-max-height` | `600px` | The code area's maximum height, past which it scrolls | |
 
-The colours are CodeMirror's One Dark theme. For anything else, target `.editors-code`, the class on CodeMirror's
-`.cm-editor`.
+The code area scrolls past `600px`. The colours are CodeMirror's One Dark theme. For anything else, target
+`.editors-code`, the class on CodeMirror's `.cm-editor`.
 
 ## Content Security Policy
 
@@ -106,6 +100,13 @@ The editor needs a DOM, so run your app's tests in happy-dom or jsdom (Vitest: `
 Run this package's suite with `npm test`.
 
 ## Upgrading
+
+### From 2.1
+
+- `codeEditor()` returns nothing. `CodeEditor.view`, `CodeEditor.destroy()` and the `CodeEditor` type are gone: drop
+  any use of them, and import only `codeEditor`.
+- `--editors-code-max-height` is gone. The code area still scrolls past `600px`; drop the property where the app sets
+  it.
 
 ### From 1.0
 

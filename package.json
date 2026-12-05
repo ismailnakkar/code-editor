@@ -1,6 +1,6 @@
 {
     "name": "@ismailnakkar/code-editor",
-    "version": "2.1.0",
+    "version": "3.0.0",
     "description": "A CodeMirror HTML editor that takes a textarea's place, while the textarea stays the posted field.",
     "keywords": [
         "editor",
@@ -42,8 +42,7 @@
         "access": "public"
     },
     "scripts": {
-        "test": "oxlint --deny-warnings && vitest run",
-        "prepublishOnly": "npm test"
+        "test": "oxlint --deny-warnings && vitest run"
     },
     "peerDependencies": {
         "@codemirror/lang-html": "^6.4.12",

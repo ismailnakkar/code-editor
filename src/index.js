@@ -41,13 +41,5 @@ export function codeEditor(textarea) {
         ],
     });
 
-    const restore = takeOver(textarea, view.dom, {focus: () => view.focus(), sync});
-
-    return {
-        view,
-        destroy() {
-            view.destroy();
-            restore();
-        },
-    };
+    takeOver(textarea, view.dom, {focus: () => view.focus(), sync});
 }
