@@ -1,5 +1,8 @@
 # @ismailnakkar/code-editor
 
+> [!IMPORTANT]
+> Moved to [@ismailnakkar/editors](https://github.com/ismailnakkar/editors): import `@ismailnakkar/editors/code`; see its Upgrading section. This package gets no further releases.
+
 An HTML code editor ([CodeMirror 6](https://codemirror.net)) that takes a `<textarea>`'s place. The textarea stays in
 the form, hidden, and holds the code, so the form still posts it, the page works without JavaScript, and old input
 refills it.
