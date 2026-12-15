@@ -1,6 +1,6 @@
 {
     "name": "@ismailnakkar/code-editor",
-    "version": "3.0.0",
+    "version": "3.1.0",
     "description": "A CodeMirror HTML editor that takes a textarea's place, while the textarea stays the posted field.",
     "keywords": [
         "editor",

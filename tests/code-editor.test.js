@@ -75,6 +75,30 @@ describe('codeEditor', () => {
         expect(editor().contentDOM.hasAttribute('aria-label')).toBe(false);
     });
 
+    it('takes the focus of a textarea focused when it is made, such as a refused field, and centres it', () => {
+        field().setAttribute('aria-invalid', 'true');
+        field().focus();
+        const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+
+        const view = editor();
+
+        expect(document.activeElement).toBe(view.contentDOM);
+        expect(view.contentDOM.getAttribute('aria-invalid')).toBe('true');
+        expect(scroll).toHaveBeenCalledExactlyOnceWith({block: 'center'});
+        expect(scroll.mock.contexts[0]).toBe(view.dom);
+    });
+
+    it('leaves the focus where it is when the textarea is not focused', () => {
+        document.body.insertAdjacentHTML('beforeend', '<input id="other">');
+        document.querySelector('#other').focus();
+        const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+
+        editor();
+
+        expect(document.activeElement).toBe(document.querySelector('#other'));
+        expect(scroll).not.toHaveBeenCalled();
+    });
+
     it('takes the hint, error and required state the textarea carries', () => {
         field().setAttribute('aria-describedby', 'f-code-error');
         field().setAttribute('aria-invalid', 'true');

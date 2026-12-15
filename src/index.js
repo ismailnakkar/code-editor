@@ -41,5 +41,6 @@ export function codeEditor(textarea) {
         ],
     });
 
+    // view.focus() focuses the text with preventScroll.
     takeOver(textarea, view.dom, {focus: () => view.focus(), sync});
 }

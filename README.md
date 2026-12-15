@@ -90,6 +90,8 @@ middleware). The first editor on a page sets it for every editor after.
   `aria-disabled`.
 - Without `aria-labelledby` or `aria-label`, the text is named by the textarea's labels, minus any `hidden` or
   `aria-hidden` content. Clicking a label focuses the text.
+- A textarea focused when the editor is made, such as a refused field a script focused on load, hands its focus to
+  the text, and the editor is centred on the screen. Otherwise the editor takes no focus.
 - The frame is ringed while the text has focus.
 - Tab leaves the editor; it does not indent.
 
@@ -100,6 +102,10 @@ The editor needs a DOM, so run your app's tests in happy-dom or jsdom (Vitest: `
 Run this package's suite with `npm test`.
 
 ## Upgrading
+
+### From 3.0
+
+Nothing to change: require `^3.1.0` to have a textarea focused on load hand its focus to the editor.
 
 ### From 2.1
 

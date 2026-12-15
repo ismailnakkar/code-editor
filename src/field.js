@@ -45,15 +45,24 @@ export function textboxAttributes(textarea) {
  * The editor goes after a wrapping label, not inside it: a label holds only phrasing content and would get every
  * click in the editor.
  * `required` is lifted: hidden, the textarea can't show its message, so an empty one would block the submit.
+ * A textarea focused at that moment (a refused field focused on load) hands its focus to the editor, which is centred
+ * the way the focusing script centres a field; an unfocused one leaves the focus where it is.
  *
  * @param {HTMLTextAreaElement} textarea
  * @param {HTMLElement} editor
- * @param {{focus: () => void, sync: () => void}} hooks
+ * @param {{focus: () => void, sync: () => void}} hooks focus() must not scroll.
  */
 export function takeOver(textarea, editor, {focus, sync}) {
+    const focused = textarea === document.activeElement;
+
     (textarea.closest('label') ?? textarea).after(editor);
     textarea.hidden = true;
     textarea.required = false;
     Array.from(textarea.labels).forEach((label) => label.addEventListener('click', focus));
     textarea.form?.addEventListener('submit', sync);
+
+    if (focused) {
+        focus();
+        editor.scrollIntoView({block: 'center'});
+    }
 }
